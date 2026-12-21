@@ -1,0 +1,42 @@
+* {
+    font-family: sans;
+    font-size: 11pt;
+    transition: background-color 0.15s ease, box-shadow 0.1s ease;
+}
+
+window#waybar {
+    background: rgba(0, 0, 0, 1);
+}
+
+#workspaces > button {
+    border-radius: 0;
+    padding: 0 6px;
+}
+#workspaces > button.active {
+    box-shadow: inset 0 -2px #357ec7;
+}
+#workspaces > button.urgent {
+    background-color: #de4d3a;
+}
+#workspaces.windows > button,
+#workspaces.windows > button:hover,
+#workspaces.windows > button:active,
+#workspaces.windows > button:focus {
+    background: transparent;
+    box-shadow: none;
+    border: none;
+}
+#workspaces.windows > button .workspace-label {
+    /* TODO: icon spacing */
+}
+
+#tray > widget > image {
+    padding: 0 4px;
+}
+#tray > widget:hover {
+    background-color: #333;
+}
+
+#battery {
+    margin: 0 4px;
+}

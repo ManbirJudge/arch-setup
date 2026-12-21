@@ -1,0 +1,232 @@
+@define-color bg          #080808;
+@define-color panel       #10100f;
+@define-color panel_hover #181713;
+
+@define-color text        #c8c2ae;
+@define-color text_dim    #777263;
+@define-color border      #39362e;
+@define-color border_hi   #77705b;
+
+@define-color red         #9a554d;
+@define-color red_hi      #d07a6d;
+
+* {
+    font-family: monospace;
+    font-size: 16px;
+    font-weight: bold;
+
+    /* transition:
+        background-color 160ms ease,
+        color 160ms ease,
+        border-color 160ms ease,
+        box-shadow 160ms ease; */
+}
+
+/* ============================================================
+                           THE VOID
+   ============================================================ */
+
+window {
+    background-color: rgba(4, 4, 4, 0.94);
+}
+
+
+/* ============================================================
+                         POWER PANEL
+   ============================================================ */
+
+button {
+    min-width: 180px;
+    min-height: 120px;
+
+    margin: 12px;
+    padding: 20px;
+
+    color: @text;
+    background-color: @panel;
+
+    border: 1px solid @border;
+    border-radius: 2px;
+
+    box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,0.015),
+        inset 0 0 35px rgba(0,0,0,0.65),
+        0 6px 20px rgba(0,0,0,0.45);
+
+    /* Very subtle CRT-ish horizontal lines */
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            rgba(255,255,255,0.012) 0px,
+            rgba(255,255,255,0.012) 1px,
+            transparent 1px,
+            transparent 5px
+        );
+}
+
+
+/* ============================================================
+                           HOVER
+   ============================================================ */
+
+button:hover {
+    color: #e0dac6;
+    background-color: @panel_hover;
+
+    border-color: @border_hi;
+
+    box-shadow:
+        inset 0 0 30px rgba(160,145,100,0.055),
+        0 0 18px rgba(140,125,80,0.12),
+        0 8px 25px rgba(0,0,0,0.65);
+}
+
+
+/* ============================================================
+                           FOCUS
+   ============================================================ */
+
+button:focus {
+    outline: none;
+
+    color: #eee7cf;
+    border-color: @border_hi;
+
+    box-shadow:
+        inset 0 0 30px rgba(160,145,100,0.07),
+        0 0 0 1px rgba(119,112,91,0.35),
+        0 0 20px rgba(140,125,80,0.15);
+}
+
+
+/* ============================================================
+                           ACTIVE
+   ============================================================ */
+
+button:active {
+    background-color: #0b0b0a;
+
+    border-color: #aaa080;
+
+    box-shadow:
+        inset 0 0 25px rgba(170,145,85,0.12),
+        0 0 20px rgba(150,125,70,0.18);
+}
+
+
+/* ============================================================
+                            LOGOUT
+   ============================================================ */
+
+#logout {
+    color: #b7b09d;
+}
+
+#logout:hover {
+    color: #eee6cc;
+    border-color: #81775b;
+
+    box-shadow:
+        inset 0 0 30px rgba(170,150,95,0.07),
+        0 0 20px rgba(160,140,85,0.15);
+}
+
+
+/* ============================================================
+                             LOCK
+   ============================================================ */
+
+#lock {
+    color: #aaa895;
+}
+
+#lock:hover {
+    color: #ddd7c0;
+    border-color: #73705d;
+
+    box-shadow:
+        inset 0 0 30px rgba(145,140,105,0.07),
+        0 0 20px rgba(130,125,95,0.14);
+}
+
+
+/* ============================================================
+                           SUSPEND
+   ============================================================ */
+
+#suspend {
+    color: #92988e;
+}
+
+#suspend:hover {
+    color: #c9d0c4;
+    border-color: #667064;
+
+    box-shadow:
+        inset 0 0 30px rgba(110,135,115,0.07),
+        0 0 20px rgba(100,130,105,0.14);
+}
+
+
+/* ============================================================
+                            REBOOT
+   ============================================================ */
+
+#reboot {
+    color: #aaa087;
+}
+
+#reboot:hover {
+    color: #ded1aa;
+    border-color: #806f49;
+
+    box-shadow:
+        inset 0 0 30px rgba(160,135,80,0.08),
+        0 0 20px rgba(155,125,65,0.15);
+}
+
+
+/* ============================================================
+                           SHUTDOWN
+   ============================================================ */
+
+#shutdown {
+    color: @red;
+}
+
+#shutdown:hover {
+    color: @red_hi;
+
+    background-color: #120b0a;
+    border-color: @red;
+
+    box-shadow:
+        inset 0 0 35px rgba(150,55,45,0.10),
+        0 0 22px rgba(145,60,50,0.20);
+}
+
+
+/* ============================================================
+                         TEXT / LABELS
+   ============================================================ */
+
+button label {
+    letter-spacing: 2px;
+
+    text-shadow:
+        0 0 8px rgba(210,200,170,0.08);
+}
+
+
+/* ============================================================
+                       DISABLED / DEAD
+   ============================================================ */
+
+button:disabled {
+    opacity: 0.25;
+
+    color: @text_dim;
+    border-color: #22211e;
+
+    box-shadow: none;
+}

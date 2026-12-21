@@ -1,0 +1,9 @@
+anchor=bottom-right
+background-color=#111111
+text-color=#eeeeee
+border-size=1
+border-color=#333333
+padding=8
+margin=2
+default-timeout=5000
+font=sans 11

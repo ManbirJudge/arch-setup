@@ -1,0 +1,29 @@
+! cursor
+Xcursor.theme: Breeze_Light
+Xcursor.size: 28
+
+! ---
+Xft.dpi: 120
+
+Xft.antialias: 1
+Xft.hinting: 1
+Xft.hinstyle: hintfull
+Xft.rgba: rgb
+
+! xterm
+xterm*faceName: monospace
+xterm*faceSize: 10
+
+xterm*background: #000
+xterm*foreground: #fff
+
+xterm*saveLines: 4096
+
+xterm*termName: xterm-256color
+
+XTerm*cursorBar: true
+XTerm*cursorBlink: true
+
+xterm*vt100.translations: #override \
+    Shift Ctrl <Key>C: copy-selection(CLIPBOARD) \n\
+    Shift Ctrl <Key>V: insert-selection(CLIPBOARD)

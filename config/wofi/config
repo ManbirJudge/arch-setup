@@ -1,0 +1,5 @@
+sort_order=alphabetical
+allow_images=true
+image_size=32
+term=kitty
+prompt=Search...

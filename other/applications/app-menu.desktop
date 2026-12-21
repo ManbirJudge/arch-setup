@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=App Menu
+Exec=rofi -show drun -theme ~/.local/share/themes/my-theme/rofi/theme.rasi -show-icons
+Icon=distributor-logo-archlinux
+Terminal=false
+Categories=Utility;
+Keywords=launcher;menu;applications;run;
+StartupNotify=false
