@@ -1,0 +1,193 @@
+# ---------------------------------------------------------------------------
+# autostart
+# ---------------------------------------------------------------------------
+
+exec awww-daemon
+exec phylax
+exec waybar
+exec mako
+exec nm-applet
+exec swayosd-server
+exec swayidle
+
+# Replace with a Sway-compatible wallpaper script.
+exec ~/bin/set-wallpaper-sway.sh
+
+exec xrdb -merge ~/.Xresources
+
+
+# ---------------------------------------------------------------------------
+# environment (and cursor)
+# ---------------------------------------------------------------------------
+
+setenv XCURSOR_THEME Breeze_Light
+setenv XCURSOR_SIZE 24
+
+# ---------------------------------------------------------------------------
+# appearance
+# ---------------------------------------------------------------------------
+
+gaps inner 0
+gaps outer 1
+
+default_border pixel 1
+default_floating_border pixel 1
+
+# focused                 border   background text     indicator child_border
+client.focused             #357ec7  #357ec7    #ffffff  #357ec7   #357ec7
+client.focused_inactive    #222222  #222222    #ffffff  #222222   #222222
+client.unfocused           #222222  #222222    #aaaaaa  #222222   #222222
+client.urgent              #ff5555  #ff5555    #ffffff  #ff5555   #ff5555
+client.placeholder         #222222  #222222    #ffffff  #222222   #222222
+
+focus_follows_mouse yes
+mouse_warping container
+workspace_layout default
+
+# ---------------------------------------------------------------------------
+# input
+# ---------------------------------------------------------------------------
+
+input type:keyboard {
+    xkb_layout us
+}
+
+input type:touchpad {
+    tap enabled
+    click_method clickfinger
+    natural_scroll enabled
+    scroll_factor 0.2
+    accel_profile flat
+    pointer_accel 0.2
+}
+
+input type:pointer {
+    accel_profile flat
+    pointer_accel 0.2
+}
+
+# ---------------------------------------------------------------------------
+# applications
+# ---------------------------------------------------------------------------
+
+set $term foot
+set $lightTerm kitty
+set $fileMgr pcmanfm
+set $menu wofi --show drun --show-icons
+
+# ---------------------------------------------------------------------------
+# monitor
+# ---------------------------------------------------------------------------
+
+# output eDP-1 {
+#     mode 1920x1200@60Hz
+#     position 0 0
+#     scale 1.33
+# }
+
+# ---------------------------------------------------------------------------
+# gestures
+# ---------------------------------------------------------------------------
+
+# Sway does not natively support Hyprland-style workspace swipe gestures.
+# Configure an external gesture daemon if desired.
+
+# ---------------------------------------------------------------------------
+# keybindings
+# ---------------------------------------------------------------------------
+
+set $mod Mod4
+
+# applications
+bindsym $mod+q exec $term
+bindsym $mod+Shift+q exec $lightTerm
+bindsym $mod+e exec $fileMgr
+bindsym $mod+d exec $menu
+bindsym $mod+semicolon exec wofi-emoji
+
+bindsym $mod+c kill
+bindsym $mod+v floating toggle
+bindsym $mod+f fullscreen toggle
+
+# mouse
+floating_modifier $mod normal
+
+# screenshots
+bindsym Print exec sh -c 'grim -g "$(slurp)" - | tee ~/Pictures/Screenshots/$(date +"%d-%m-%Y_%H:%M:%S").png | wl-copy'
+bindsym Ctrl+Print exec sh -c 'grim -g "$(slurp)" - | swappy -f -'
+
+# session
+bindsym $mod+Ctrl+l exec swaylock
+bindsym $mod+Escape exec wlogout
+
+# Sway has no direct equivalent of hyprshutdown.
+# Use a shutdown command or a custom menu if desired.
+
+# navigation
+bindsym $mod+h focus left
+bindsym $mod+l focus right
+bindsym $mod+k focus up
+bindsym $mod+j focus down
+
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+
+# workspaces
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+
+# scratchpad (closest equivalent to Hyprland special workspace)
+bindsym $mod+s scratchpad show
+bindsym $mod+Shift+s move scratchpad
+
+# media keys
+bindsym --locked --repeat XF86AudioRaiseVolume exec swayosd-client --output-volume 10
+bindsym --locked --repeat XF86AudioLowerVolume exec swayosd-client --output-volume -10
+bindsym --locked XF86AudioMute exec swayosd-client --output-volume mute-toggle
+bindsym --locked XF86AudioMicMute exec swayosd-client --input-volume mute-toggle
+
+bindsym --locked --repeat XF86MonBrightnessUp exec swayosd-client --brightness raise
+bindsym --locked --repeat XF86MonBrightnessDown exec swayosd-client --brightness lower
+
+# Zenbook-specific keys
+bindsym $mod+p exec ~/bin/power-profile-menu.sh
+bindsym $mod+period exec wofi-emoji
+bindsym XF86Launch5 exec notify-send 'Fn+F10 pressed'
+bindsym XF86Launch1 exec ~/bin/set-wallpaper-sway.sh
+bindsym Menu exec $menu
+
+# ---------------------------------------------------------------------------
+# window rules
+# ---------------------------------------------------------------------------
+
+# Sway does not expose a direct equivalent of Hyprland's
+# suppress_event = maximize.
+
+# Xwayland-specific drag workaround from the original configuration
+# has no direct Sway equivalent.
+
+# Example rules:
+#
+# for_window [app_id="some-app"] floating enable
+# for_window [class="SomeX11App"] floating enable
+#
+# Sway does not natively support per-workspace opacity.
